@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    container_name: my_app
+    ports:
+      - "3001:3000"
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: mydb
+      DB_USER: root
+      DB_PASSWORD: secret1234
+    volumes:
+      - .:/app
+      - /app/node_modules
+    
+  db:
+    image: mysql:8.4
+    container_name: my_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: secret1234
+      MYSQL_DATABASE: mydb
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
